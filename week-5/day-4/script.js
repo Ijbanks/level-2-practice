@@ -56,6 +56,20 @@ async function loadRecipe() {
   ready.textContent = `Ready in ${recipe.cookTimeMinutes} minutes!`;
   card.appendChild(ready);
 
+  const recipeIngredients = document.createElement("h2");
+  recipeIngredients.className = "fs-2";
+  recipeIngredients.textContent = "Recipe Ingredients"
+
+  const list = document.createElement("ul");
+  const ingredients = recipe.ingredients;
+  ingredients.forEach(function(ingredients){
+    const item = document.createElement("li");
+    item.textContent = ingredients;
+    list.appendChild(item);
+  })
+
+  card.appendChild(list);
+
    recipeArea.appendChild(card);
 
   } catch(error){
